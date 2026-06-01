@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfy-workflow-builder"
+version = "0.1.0"
+description = "Fluent Python builder for ComfyUI workflow JSON graphs (Wan / Hunyuan / LTX / Flux Fill / IC-Light)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Siddharth Fulia", email = "siddharthfulia@gmail.com" }
+]
+requires-python = ">=3.11"
+keywords = ["comfyui", "workflow", "wan", "hunyuan", "ltx", "flux", "stable-diffusion", "ai-video"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic>=2.5",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+comfy-wb = "comfy_wb.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/SiddharthFulia/comfy-workflow-builder"
+Issues = "https://github.com/SiddharthFulia/comfy-workflow-builder/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
